@@ -5,6 +5,7 @@ public class Enemy : MonoBehaviour
 {
     [SerializeField] private float speed;
     [SerializeField] private GameObject shotPrefab;
+    [SerializeField] private GameObject explosionPrefab;
     [SerializeField] private GameObject spawnPoint;
 
     [SerializeField] private float lifeTime;
@@ -39,6 +40,8 @@ public class Enemy : MonoBehaviour
         {
             //health -= 20;
             Destroy(collision.gameObject);
+            GameObject explosion = Instantiate(explosionPrefab, transform.position, Quaternion.identity);
+            Destroy(explosion,0.8f);
             Destroy(gameObject);
         }
     }

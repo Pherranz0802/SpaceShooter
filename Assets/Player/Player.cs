@@ -100,10 +100,17 @@ public class Player : MonoBehaviour
             health -= 20;
             Destroy(collision.gameObject);
 
-            if (health <= 0)
-            {
-                Destroy(gameObject);
-            }
+            
+        }
+
+        if (collision.gameObject.CompareTag("Obstacle"))
+        {
+            health -= 40;
+        }
+
+        if (health <= 0)
+        {
+            Destroy(gameObject);
         }
     }
 

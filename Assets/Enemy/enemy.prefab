@@ -155,6 +155,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   speed: 1
   shotPrefab: {fileID: 373277403555052958, guid: c08e9442ce557454881aeeb133f977bc, type: 3}
+  explosionPrefab: {fileID: 6652172445271659446, guid: 4d176a1fd3bc3ee43ab05ce49c9d15e8, type: 3}
   spawnPoint: {fileID: 5721053956888496130}
   lifeTime: 30
 --- !u!95 &4109881206316154030

@@ -5,7 +5,8 @@ using UnityEngine;
 public class Spawner : MonoBehaviour
 {
     [SerializeField] private GameObject enemyPrefab;
-    [SerializeField] private TextMeshProUGUI waveText;
+    [SerializeField] private GameObject asteroidPrefab;
+    //[SerializeField] private TextMeshProUGUI waveText;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -19,8 +20,8 @@ public class Spawner : MonoBehaviour
     }
     IEnumerator SpawnearEnemigos()
     {
-        
-        for (int i = 0; i < 5; i++)//Niveles
+
+        /*for (int i = 0; i < 5; i++)//Niveles
         {
             for (int j = 0; j < 3; j++)//Oleadas
             {
@@ -37,6 +38,14 @@ public class Spawner : MonoBehaviour
             }
             yield return new WaitForSeconds(3f);
         }
-
+        */
+        while (true)
+        {
+            Vector3 randomPoint = new Vector3(transform.position.x, Random.Range(-4.5f, 4.5f), transform.position.z);
+            GameObject newEnemy = enemyPrefab;
+            if(Random.Range(0,101) > 60) newEnemy = asteroidPrefab;
+            Instantiate(newEnemy, randomPoint, Quaternion.identity);
+            yield return new WaitForSeconds(1.5f);
+        }
     }
 }

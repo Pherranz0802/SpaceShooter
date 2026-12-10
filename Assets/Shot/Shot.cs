@@ -4,6 +4,7 @@ public class Shot : MonoBehaviour
 {
     [SerializeField] private float speed;
     [SerializeField] private float lifeTime;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
