@@ -8,6 +8,7 @@ TagManager:
   - EnemyShot
   - PlayerShot
   - Obstacle
+  - Powerup
   layers:
   - Default
   - TransparentFX

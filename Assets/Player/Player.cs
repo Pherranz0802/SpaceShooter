@@ -3,6 +3,7 @@ using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class Player : MonoBehaviour
 {
@@ -14,14 +15,16 @@ public class Player : MonoBehaviour
     [SerializeField] private InputActionReference move;
     [SerializeField] private InputActionReference shoot;
     [SerializeField] private GameObject cameraObject;
+    [SerializeField] private GameOver gameOver;
+    [SerializeField] private Image healthBarFill;
     //private Coroutine shakeCam;
     //private bool hasToShake;
     //[SerializeField] private InputActionReference move;
     private float timer;
 
-    private float health;
+    public float health;
     private bool mustShoot;
-    [SerializeField] private float maxHealth=100;
+    public float maxHealth=100;
 
     void OnEnable()
     {
@@ -46,6 +49,7 @@ public class Player : MonoBehaviour
         timer = shootRatio;
         health = maxHealth;
         mustShoot = false;
+        healthBarFill.fillAmount = health / maxHealth;
         //hasToShake = false;
     }
 
@@ -107,8 +111,6 @@ public class Player : MonoBehaviour
             Destroy(collision.gameObject);
             StartCoroutine(ShakeCamera());
 
-
-
         }
 
         if (collision.gameObject.CompareTag("Obstacle"))
@@ -116,12 +118,12 @@ public class Player : MonoBehaviour
             health -= 40;
             StartCoroutine(ShakeCamera());
         }
-
-        if (health <= 0)
+        
+        if (collision.gameObject.CompareTag("Powerup"))
         {
-            cameraObject.transform.rotation = Quaternion.identity;
-            Destroy(gameObject);
+            collision.gameObject.GetComponent<PowerUp>().GiveEffect(this);
         }
+        ManageHealthBar();
     }
 
     private void OnDisable()
@@ -161,4 +163,14 @@ public class Player : MonoBehaviour
         hasToShake = false;
 
     }*/
+     void ManageHealthBar()
+    {
+        healthBarFill.fillAmount = health / maxHealth;
+        if (health <= 0)
+        {
+            cameraObject.transform.rotation = Quaternion.identity;
+            gameOver.ShowScreen();
+            Destroy(gameObject);
+        }
+    }
 }

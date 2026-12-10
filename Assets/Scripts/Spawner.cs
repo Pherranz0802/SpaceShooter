@@ -6,6 +6,7 @@ public class Spawner : MonoBehaviour
 {
     [SerializeField] private GameObject enemyPrefab;
     [SerializeField] private GameObject asteroidPrefab;
+    [SerializeField] private GameObject healthPowerUpPrefab;
     //[SerializeField] private TextMeshProUGUI waveText;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -42,9 +43,10 @@ public class Spawner : MonoBehaviour
         while (true)
         {
             Vector3 randomPoint = new Vector3(transform.position.x, Random.Range(-4.5f, 4.5f), transform.position.z);
-            GameObject newEnemy = enemyPrefab;
-            if(Random.Range(0,101) > 60) newEnemy = asteroidPrefab;
-            Instantiate(newEnemy, randomPoint, Quaternion.identity);
+            GameObject newSpawnedObject = enemyPrefab;
+            if (Random.Range(0, 101) > 70) newSpawnedObject = asteroidPrefab;
+            if (Random.Range(0, 101) > 80) newSpawnedObject = healthPowerUpPrefab;
+            Instantiate(newSpawnedObject, randomPoint, Quaternion.identity);
             yield return new WaitForSeconds(1.5f);
         }
     }
