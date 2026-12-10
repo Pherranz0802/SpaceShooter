@@ -646,8 +646,11 @@ MonoBehaviour:
   speed: 5
   shootRatio: 0.5
   shotPrefab: {fileID: 1729817544719822217, guid: fcd12bf3644f9414ea4e765cabafee6d, type: 3}
-  spawnPoint1: {fileID: 1053717715}
-  spawnPoint2: {fileID: 1220047525}
+  spawnPoint1: {fileID: 1053717716}
+  spawnPoint2: {fileID: 1220047526}
+  move: {fileID: 4357642444722372405, guid: c0fd52e41c74efd439847910d7f11f2d, type: 3}
+  shoot: {fileID: 8733055943304978957, guid: c0fd52e41c74efd439847910d7f11f2d, type: 3}
+  maxHealth: 100
 --- !u!61 &408252803
 BoxCollider2D:
   m_ObjectHideFlags: 0

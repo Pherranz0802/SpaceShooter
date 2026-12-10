@@ -1,0 +1,121 @@
+using System;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class Player : MonoBehaviour
+{
+    [SerializeField] private float speed;
+    [SerializeField] private float shootRatio;
+    [SerializeField] private GameObject shotPrefab;
+    [SerializeField] private Transform spawnPoint1;
+    [SerializeField] private Transform spawnPoint2;
+    [SerializeField] private InputActionReference move;
+    [SerializeField] private InputActionReference shoot;
+    //[SerializeField] private InputActionReference move;
+    private float timer;
+
+    private float health;
+    private bool mustShoot;
+    [SerializeField] private float maxHealth=100;
+
+    void OnEnable()
+    {
+        move.action.Enable();
+        shoot.action.Enable();
+        move.action.started += OnMove;
+        move.action.performed += OnMove;
+        move.action.canceled += OnMove;
+
+        shoot.action.started += OnShoot;
+        /*shoot.action.performed += OnShoot;
+        shoot.action.canceled += OnShoot;*/
+    }
+
+    private void OnShoot(InputAction.CallbackContext context)
+    {
+        mustShoot = true;
+    }
+
+    void Start()
+    {
+        timer = shootRatio;
+        health = maxHealth;
+        mustShoot = false;
+    }
+
+    Vector2 rawMovement;
+    private void OnMove(InputAction.CallbackContext context)
+    {
+        rawMovement = context.ReadValue<Vector2>();
+    }
+    void Update()
+    {
+
+        /*Movement();
+        ClampMovement();
+        Shoot();*/
+        transform.position += (Vector3)(rawMovement * speed) * Time.deltaTime;
+        timer += 1 * Time.deltaTime;
+        if (mustShoot && timer > shootRatio)
+        {
+            Instantiate(shotPrefab, spawnPoint1.position, Quaternion.identity);
+            Instantiate(shotPrefab, spawnPoint2.position, Quaternion.identity);
+            timer = 0;
+            mustShoot=false;
+        }
+    }
+
+
+   /* void Movement()
+    {
+        float inputH = Input.GetAxisRaw("Horizontal");
+        float inputV = Input.GetAxisRaw("Vertical");
+        transform.Translate(new Vector2(inputH, inputV).normalized * speed * Time.deltaTime);
+        
+    }
+    void ClampMovement()
+    {
+        float xClamped = Mathf.Clamp(transform.position.x, -7.7f, 7.7f);
+        float yClamped = Mathf.Clamp(transform.position.y, -4.5f, 4.5f);
+
+        transform.position = new Vector3(xClamped, yClamped, 0);
+    }
+
+
+    void Shoot()
+    {
+        timer += 1 * Time.deltaTime;
+        if (Input.GetKey(KeyCode.Space) && timer > shootRatio){
+            Instantiate(shotPrefab, spawnPoint1.transform.position, Quaternion.identity);
+            Instantiate(shotPrefab, spawnPoint2.transform.position, Quaternion.identity);
+            timer = 0;
+        }
+    }
+   */
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("EnemyShot")|| collision.gameObject.CompareTag("Enemy"))
+        {
+            health -= 20;
+            Destroy(collision.gameObject);
+
+            if (health <= 0)
+            {
+                Destroy(gameObject);
+            }
+        }
+    }
+
+    private void OnDisable()
+    {
+        move.action.Disable();
+        shoot.action.Disable();
+
+        move.action.started -= OnMove;
+        move.action.performed -= OnMove;
+        move.action.canceled -= OnMove;
+
+        shoot.action.started -= OnShoot;
+    }
+}

@@ -31,7 +31,7 @@ public class Spawner : MonoBehaviour
                 {
                     Vector3 randomPoint = new Vector3(transform.position.x, Random.Range(-4.5f, 4.5f), transform.position.z);
                     Instantiate(enemyPrefab, randomPoint, Quaternion.identity);
-                    yield return new WaitForSeconds(0.5f);
+                    yield return new WaitForSeconds(1.5f);
                 }
                 yield return new WaitForSeconds(2f);
             }

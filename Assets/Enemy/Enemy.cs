@@ -7,9 +7,12 @@ public class Enemy : MonoBehaviour
     [SerializeField] private GameObject shotPrefab;
     [SerializeField] private GameObject spawnPoint;
 
+    [SerializeField] private float lifeTime;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        Destroy(gameObject, lifeTime);
         StartCoroutine(SpawnShots());
     }
 
@@ -25,7 +28,7 @@ public class Enemy : MonoBehaviour
         while(true)
         {
             Instantiate(shotPrefab, spawnPoint.transform.position, Quaternion.identity);
-            yield return new WaitForSeconds(1f);
+            yield return new WaitForSeconds(2f);
         }
 
     }

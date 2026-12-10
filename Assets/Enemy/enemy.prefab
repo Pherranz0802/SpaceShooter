@@ -155,6 +155,7 @@ MonoBehaviour:
   speed: 1
   shotPrefab: {fileID: 373277403555052958, guid: c08e9442ce557454881aeeb133f977bc, type: 3}
   spawnPoint: {fileID: 5721053956888496130}
+  lifeTime: 30
 --- !u!1 &8837263350786513925
 GameObject:
   m_ObjectHideFlags: 0
