@@ -358,6 +358,7 @@ MonoBehaviour:
   spawnPoint2: {fileID: 1220047526}
   move: {fileID: 4357642444722372405, guid: c0fd52e41c74efd439847910d7f11f2d, type: 3}
   shoot: {fileID: 8733055943304978957, guid: c0fd52e41c74efd439847910d7f11f2d, type: 3}
+  cameraObject: {fileID: 519420028}
   maxHealth: 100
 --- !u!61 &408252803
 BoxCollider2D:

@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -12,6 +13,9 @@ public class Player : MonoBehaviour
     [SerializeField] private Transform spawnPoint2;
     [SerializeField] private InputActionReference move;
     [SerializeField] private InputActionReference shoot;
+    [SerializeField] private GameObject cameraObject;
+    //private Coroutine shakeCam;
+    //private bool hasToShake;
     //[SerializeField] private InputActionReference move;
     private float timer;
 
@@ -42,6 +46,7 @@ public class Player : MonoBehaviour
         timer = shootRatio;
         health = maxHealth;
         mustShoot = false;
+        //hasToShake = false;
     }
 
     Vector2 rawMovement;
@@ -64,6 +69,7 @@ public class Player : MonoBehaviour
             timer = 0;
             mustShoot=false;
         }
+        //if (!hasToShake && shakeCam!=null) StopCoroutine(shakeCam);
     }
 
 
@@ -99,17 +105,21 @@ public class Player : MonoBehaviour
         {
             health -= 20;
             Destroy(collision.gameObject);
+            StartCoroutine(ShakeCamera());
 
-            
+
+
         }
 
         if (collision.gameObject.CompareTag("Obstacle"))
         {
             health -= 40;
+            StartCoroutine(ShakeCamera());
         }
 
         if (health <= 0)
         {
+            cameraObject.transform.rotation = Quaternion.identity;
             Destroy(gameObject);
         }
     }
@@ -125,4 +135,30 @@ public class Player : MonoBehaviour
 
         shoot.action.started -= OnShoot;
     }
+
+    private IEnumerator ShakeCamera()
+    {
+        float strength = 4f;
+        
+        //strength = Mathf.SmoothDamp(strength, 0f, ref strengthVelocity, 2);
+        for(int i= 0; i < 4;i++)
+        {
+            float randomX = UnityEngine.Random.value - 0.5f;
+            float randomY = UnityEngine.Random.value - 0.5f;
+            float randomZ = UnityEngine.Random.value - 0.5f;
+
+            cameraObject.transform.localEulerAngles = new Vector3(randomX, randomY, randomZ) * strength;
+            yield return new WaitForSeconds(0.05f);
+        }
+        cameraObject.transform.rotation = Quaternion.identity;
+    }
+
+    /*private IEnumerator ShookCameraCoroutine()
+    {
+        hasToShake = true;
+        ShakeCamera();
+        yield return new WaitForSeconds(1.2f);
+        hasToShake = false;
+
+    }*/
 }
