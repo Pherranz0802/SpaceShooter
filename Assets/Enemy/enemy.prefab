@@ -43,6 +43,7 @@ GameObject:
   - component: {fileID: 768829418230894213}
   - component: {fileID: 6098005904159712801}
   - component: {fileID: -3231452115533358832}
+  - component: {fileID: 4109881206316154030}
   m_Layer: 0
   m_Name: enemy
   m_TagString: Enemy
@@ -101,7 +102,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.09387386, y: -0.0014431477}
+  m_Offset: {x: -0.13942158, y: 0.0023525357}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -111,7 +112,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.525242, y: 1.1968274}
+  m_Size: {x: 2.6163375, y: 1.3410617}
   m_EdgeRadius: 0
 --- !u!50 &6098005904159712801
 Rigidbody2D:
@@ -156,6 +157,28 @@ MonoBehaviour:
   shotPrefab: {fileID: 373277403555052958, guid: c08e9442ce557454881aeeb133f977bc, type: 3}
   spawnPoint: {fileID: 5721053956888496130}
   lifeTime: 30
+--- !u!95 &4109881206316154030
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6987737562675954627}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 1861c85aa28e7674199e181e09643483, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &8837263350786513925
 GameObject:
   m_ObjectHideFlags: 0
