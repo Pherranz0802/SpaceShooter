@@ -3,6 +3,7 @@ using UnityEngine.SceneManagement;
 
 public class GameOver : MonoBehaviour
 {
+    [SerializeField] private AudioSource bgMusic;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -23,6 +24,7 @@ public class GameOver : MonoBehaviour
     {
         gameObject.SetActive(true);
         Time.timeScale = 0f;
+        bgMusic.Stop();
 
     }
 }

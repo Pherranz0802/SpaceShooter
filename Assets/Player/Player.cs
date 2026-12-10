@@ -17,9 +17,11 @@ public class Player : MonoBehaviour
     [SerializeField] private GameObject cameraObject;
     [SerializeField] private GameOver gameOver;
     [SerializeField] private Image healthBarFill;
+    [SerializeField] private AudioSource loseHealthSound;
     //private Coroutine shakeCam;
     //private bool hasToShake;
     //[SerializeField] private InputActionReference move;
+
     private float timer;
 
     public float health;
@@ -109,6 +111,7 @@ public class Player : MonoBehaviour
         {
             health -= 20;
             Destroy(collision.gameObject);
+            loseHealthSound.Play();
             StartCoroutine(ShakeCamera());
 
         }
@@ -116,6 +119,7 @@ public class Player : MonoBehaviour
         if (collision.gameObject.CompareTag("Obstacle"))
         {
             health -= 40;
+            loseHealthSound.Play();
             StartCoroutine(ShakeCamera());
         }
         
@@ -166,8 +170,10 @@ public class Player : MonoBehaviour
      void ManageHealthBar()
     {
         healthBarFill.fillAmount = health / maxHealth;
+        
         if (health <= 0)
         {
+            
             cameraObject.transform.rotation = Quaternion.identity;
             gameOver.ShowScreen();
             Destroy(gameObject);
