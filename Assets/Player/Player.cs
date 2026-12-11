@@ -37,8 +37,7 @@ public class Player : MonoBehaviour
         move.action.canceled += OnMove;
 
         shoot.action.started += OnShoot;
-        /*shoot.action.performed += OnShoot;
-        shoot.action.canceled += OnShoot;*/
+        
     }
 
     private void OnShoot(InputAction.CallbackContext context)
@@ -63,9 +62,7 @@ public class Player : MonoBehaviour
     void Update()
     {
 
-        /*Movement();
-        ClampMovement();
-        Shoot();*/
+        
         transform.position += (Vector3)(rawMovement * speed) * Time.deltaTime;
         timer += 1 * Time.deltaTime;
         if (mustShoot && timer > shootRatio)
@@ -75,36 +72,11 @@ public class Player : MonoBehaviour
             timer = 0;
             mustShoot=false;
         }
-        //if (!hasToShake && shakeCam!=null) StopCoroutine(shakeCam);
-    }
-
-
-   /* void Movement()
-    {
-        float inputH = Input.GetAxisRaw("Horizontal");
-        float inputV = Input.GetAxisRaw("Vertical");
-        transform.Translate(new Vector2(inputH, inputV).normalized * speed * Time.deltaTime);
         
     }
-    void ClampMovement()
-    {
-        float xClamped = Mathf.Clamp(transform.position.x, -7.7f, 7.7f);
-        float yClamped = Mathf.Clamp(transform.position.y, -4.5f, 4.5f);
-
-        transform.position = new Vector3(xClamped, yClamped, 0);
-    }
 
 
-    void Shoot()
-    {
-        timer += 1 * Time.deltaTime;
-        if (Input.GetKey(KeyCode.Space) && timer > shootRatio){
-            Instantiate(shotPrefab, spawnPoint1.transform.position, Quaternion.identity);
-            Instantiate(shotPrefab, spawnPoint2.transform.position, Quaternion.identity);
-            timer = 0;
-        }
-    }
-   */
+   
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.CompareTag("EnemyShot")|| collision.gameObject.CompareTag("Enemy"))
@@ -146,7 +118,7 @@ public class Player : MonoBehaviour
     {
         float strength = 4f;
         
-        //strength = Mathf.SmoothDamp(strength, 0f, ref strengthVelocity, 2);
+        
         for(int i= 0; i < 4;i++)
         {
             float randomX = UnityEngine.Random.value - 0.5f;
@@ -159,14 +131,7 @@ public class Player : MonoBehaviour
         cameraObject.transform.rotation = Quaternion.identity;
     }
 
-    /*private IEnumerator ShookCameraCoroutine()
-    {
-        hasToShake = true;
-        ShakeCamera();
-        yield return new WaitForSeconds(1.2f);
-        hasToShake = false;
-
-    }*/
+    
      void ManageHealthBar()
     {
         healthBarFill.fillAmount = health / maxHealth;
